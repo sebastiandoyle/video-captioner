@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Captioner — AI Video Description Tool | Open Source</title>
+    <meta name="description" content="Open-source tool that uses Claude AI to automatically describe and catalogue video files. Extract frames, generate descriptions, build searchable indexes. Works as a Claude Code skill or standalone CLI.">
+    <meta name="keywords" content="AI video captioning tool, describe video content automatically, Claude Code video description, bulk video cataloguing AI, video frame description tool, auto caption video files, AI video metadata generator">
+    <link rel="canonical" href="https://sebastiandoyle.github.io/video-captioner/">
+
+    <meta property="og:title" content="Video Captioner — AI Video Description Tool">
+    <meta property="og:description" content="Open-source tool that uses Claude AI to automatically describe and catalogue video files. Extract frames, generate descriptions, build searchable indexes.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sebastiandoyle.github.io/video-captioner/">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Video Captioner — AI Video Description Tool">
+    <meta name="twitter:description" content="Open-source tool that uses Claude AI to automatically describe and catalogue video files. Extract frames, generate descriptions, build searchable indexes.">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Video Captioner",
+        "description": "AI-powered video description and cataloguing tool that extracts frames and generates structured markdown indexes using Claude's vision model.",
+        "url": "https://sebastiandoyle.github.io/video-captioner/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS, Linux",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Sebastian Doyle",
+            "url": "https://sebastiandoyle.me"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/sebastiandoyle/video-captioner"
+    }
+    </script>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0a;
+            --bg-raised: #141414;
+            --bg-code: #1a1a2e;
+            --border: #222;
+            --text: #e4e4e7;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --accent-dim: #2563eb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+        }
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+        .hero .tagline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+        }
+        section h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            letter-spacing: -0.02em;
+        }
+
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .step {
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px 20px;
+            text-align: center;
+        }
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-dim);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+        .step h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .step p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Code blocks */
+        pre {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            font-size: 0.875rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        code {
+            font-family: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
+            font-size: 0.875rem;
+        }
+        p code {
+            background: var(--bg-code);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Example output */
+        .example-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        /* Install tabs */
+        .install-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .install-method h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .feature {
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .feature h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .feature p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .faq-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        footer a { color: var(--text-muted); }
+        footer a:hover { color: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero { padding: 60px 0 48px; }
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1.05rem; }
+            .steps { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="hero">
+        <h1>Video Captioner</h1>
+        <p class="subtitle">AI-Powered Video Description Tool</p>
+        <p class="tagline">Point it at a folder of videos. Get back a structured, searchable index with AI-generated descriptions of every file. Built on Claude's vision model.</p>
+    </header>
+
+    <section>
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Point at a folder</h3>
+                <p>Give it a directory of .mp4, .mov, .avi, .mkv, or .webm files.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Extracts frames</h3>
+                <p>Uses ffmpeg to grab frames at 20%, 50%, and 80% through each video.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Claude describes</h3>
+                <p>Sends frames to Claude's vision model and gets back detailed scene descriptions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Example Output</h2>
+        <p class="example-label">Generated INDEX.md</p>
+        <pre><code># Video Index
+
+**Total videos:** 5
+**Total runtime:** 1h 23m
+**Last updated:** 2026-02-16
+
+---
+
+### cooking-class-italian.mp4
+- **Duration:** 24m 12s
+- **Description:** Indoor cooking class in a professional kitchen.
+  One instructor demonstrates pasta-making techniques to a
+  small group. Stainless steel countertops, commercial
+  equipment visible. Shot from a fixed tripod at counter height.
+
+### morning-run-central-park.mov
+- **Duration:** 8m 45s
+- **Description:** POV footage of a morning jog through Central
+  Park. Autumn foliage, other joggers visible on the path.
+  GoPro chest-mount perspective with slight bounce.</code></pre>
+    </section>
+
+    <section>
+        <h2>Installation</h2>
+        <div class="install-methods">
+            <div class="install-method">
+                <h3>Option 1: Claude Code Skill (Recommended)</h3>
+                <pre><code># Copy the skill into your Claude Code commands
+cp -r .claude/commands/caption.md ~/.claude/commands/
+
+# Then in any Claude Code session:
+/caption ~/Videos/my-collection/</code></pre>
+            </div>
+            <div class="install-method">
+                <h3>Option 2: Standalone Python CLI</h3>
+                <pre><code>pip install -r scripts/requirements.txt
+export ANTHROPIC_API_KEY=your-key-here
+python scripts/caption_video.py --input ~/Videos/</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Features</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <h3>Multi-format support</h3>
+                <p>Works with .mp4, .mov, .avi, .mkv, and .webm video files out of the box.</p>
+            </div>
+            <div class="feature">
+                <h3>Structured output</h3>
+                <p>Generates clean markdown with durations, descriptions, and summary statistics.</p>
+            </div>
+            <div class="feature">
+                <h3>Batch processing</h3>
+                <p>Feed it an entire folder. It processes every video and builds a single index file.</p>
+            </div>
+            <div class="feature">
+                <h3>Two ways to run</h3>
+                <p>Use as a Claude Code slash command or as a standalone Python CLI with your API key.</p>
+            </div>
+            <div class="feature">
+                <h3>Smart frame extraction</h3>
+                <p>Captures frames at 20%, 50%, and 80% to understand the full arc of each video.</p>
+            </div>
+            <div class="feature">
+                <h3>Open source</h3>
+                <p>MIT licensed. Fork it, extend it, contribute back.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>FAQ</h2>
+        <div class="faq-item">
+            <h3>What AI model does this use?</h3>
+            <p>It uses Claude's vision model (claude-sonnet-4-5-20250929 by default) to analyze extracted video frames and generate descriptions.</p>
+        </div>
+        <div class="faq-item">
+            <h3>How much does it cost to run?</h3>
+            <p>The Claude Code skill uses your existing Claude Code subscription. The standalone CLI uses Anthropic API credits — typically a few cents per video depending on frame count and video length.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Does it handle long videos?</h3>
+            <p>Yes. By default it extracts 3 frames per video regardless of length. For longer videos, you can increase the frame count with the <code>--frames</code> flag to capture more detail.</p>
+        </div>
+        <div class="faq-item">
+            <h3>What about audio and speech?</h3>
+            <p>Currently it describes visual content only via frame extraction. Audio transcription is on the roadmap.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Can I use a different AI model?</h3>
+            <p>The Claude Code skill uses whatever model your Claude Code session is running. The Python CLI can be configured to use any Anthropic model that supports vision.</p>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p><a href="https://github.com/sebastiandoyle/video-captioner">View on GitHub</a> &middot; Built by <a href="https://sebastiandoyle.me">Sebastian Doyle</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
